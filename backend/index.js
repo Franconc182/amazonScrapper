@@ -9,7 +9,9 @@ app.get("/api/scrape", async (req, res) => {
   const keyword = req.query.keyword;
 
   if (!keyword) {
-    return res.status(400).json({ error: "The 'keyword' parameter is required." });
+    return res
+      .status(400)
+      .json({ error: "The 'keyword' parameter is required." });
   }
 
   const url = `https://www.amazon.com/s?k=${encodeURIComponent(keyword)}`;
@@ -36,8 +38,12 @@ app.get("/api/scrape", async (req, res) => {
         item.querySelector("h2 span")?.textContent?.trim() ||
         item.querySelector("span.a-size-medium")?.textContent?.trim() ||
         "Untitled";
-      const rating = item.querySelector(".a-icon-alt")?.textContent?.trim() || "No rating";
-      const reviews = item.querySelector(".a-size-base.s-underline-text")?.textContent?.trim() || "0";
+      const rating =
+        item.querySelector(".a-icon-alt")?.textContent?.trim() || "No rating";
+      const reviews =
+        item
+          .querySelector(".a-size-base.s-underline-text")
+          ?.textContent?.trim() || "0";
       const image = item.querySelector("img")?.getAttribute("src") || "";
 
       products.push({ title, rating, reviews, image });
